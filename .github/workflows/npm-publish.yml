@@ -45,12 +45,6 @@ jobs:
               body: ${{ github.event.pull_request.body }}
               token: ${{ secrets.GITHUB_TOKEN }}
 
-         - name: Set up Node.js for NPM
-           uses: actions/setup-node@v4
-           with:
-              registry-url: "https://registry.npmjs.org"
-
-         - name: Publish package to NPM
-           run: npm publish --access public
-           env:
-              NODE_AUTH_TOKEN: ${{ secrets.NPM_TOKEN }}
+         # No npm publish: this fork is installed from git tags
+         # (github:CruGlobal-AI/ab-utils#<tag>). @digiserve/ab-utils on npm
+         # belongs to upstream, and the fork has no NPM_TOKEN.
